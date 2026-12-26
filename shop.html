@@ -8,10 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
-  <script>
-    // keep the chosen theme while this tab is open, every new visit starts light
-    try { if (sessionStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,11 +15,13 @@
   <header class="header">
     <div class="wrap header-row">
       <a class="logo" href="index.html">StyleZone 247</a>
-      <button class="theme-btn" type="button" aria-label="Switch to dark mode">
+      <input class="check" id="theme" type="checkbox" autocomplete="off" aria-label="Dark mode">
+      <label class="theme-btn" for="theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      </button>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      </label>
+      <input class="check menu-check" id="menu" type="checkbox" autocomplete="off" aria-label="Menu">
+      <label class="menu-btn" for="menu">Menu</label>
       <nav class="nav" id="nav">
         <a href="index.html">Home</a>
         <a href="shop.html" class="active">Shop</a>
@@ -50,17 +48,17 @@
       <h2>Men</h2>
       <p>Easy shirts, tees and denim</p>
       <div class="products products-three">
-        <a class="product" href="product.html?item=linen-shirt">
+        <a class="product" href="linen-shirt.html">
           <img src="assest/linen.jpg" alt="Shirt" loading="lazy">
           <h3>Linen Shirt</h3>
           <p>$13.99</p>
         </a>
-        <a class="product" href="product.html?item=oversized-tee">
+        <a class="product" href="oversized-tee.html">
           <img src="assest/oversized_tee.jpg" alt="Tee" loading="lazy">
           <h3>Oversized Tee</h3>
           <p>$7.99</p>
         </a>
-        <a class="product" href="product.html?item=straight-jeans">
+        <a class="product" href="straight-jeans.html">
           <img src="assest/straight_jeans.jpg" alt="Jeans" loading="lazy">
           <h3>Straight Jeans</h3>
           <p>$16.99</p>
@@ -72,17 +70,17 @@
       <h2>Women</h2>
       <p>Dresses, sets and pants</p>
       <div class="products products-three">
-        <a class="product" href="product.html?item=midi-dress">
+        <a class="product" href="midi-dress.html">
           <img src="assest/midi_dress.jpg" alt="Dress" loading="lazy">
           <h3>Black Midi Dress</h3>
           <p>$19.99</p>
         </a>
-        <a class="product" href="product.html?item=matching-set">
+        <a class="product" href="matching-set.html">
           <img src="assest/matching-set.jpg" alt="Set" loading="lazy">
           <h3>Matching Set</h3>
           <p>$23.99</p>
         </a>
-        <a class="product" href="product.html?item=wide-pants">
+        <a class="product" href="wide-pants.html">
           <img src="assest/wide_leg.jpg" alt="Pants" loading="lazy">
           <h3>Wide Leg Pants</h3>
           <p>$15.99</p>
@@ -94,17 +92,17 @@
       <h2>Activewear</h2>
       <p>Leggings, sweats and windbreakers</p>
       <div class="products products-three">
-        <a class="product" href="product.html?item=leggings">
+        <a class="product" href="leggings.html">
           <img src="assest/leggings.jpg" alt="Leggings" loading="lazy">
           <h3>High Rise Leggings</h3>
           <p>$12.99</p>
         </a>
-        <a class="product" href="product.html?item=sweatsuit">
+        <a class="product" href="sweatsuit.html">
           <img src="assest/sweatsuit.jpg" alt="Sweatsuit" loading="lazy">
           <h3>Sweatsuit Set</h3>
           <p>$20.99</p>
         </a>
-        <a class="product" href="product.html?item=windbreaker">
+        <a class="product" href="windbreaker.html">
           <img src="assest/windbreaker.jpg" alt="Windbreaker" loading="lazy">
           <h3>Windbreaker</h3>
           <p>$21.99</p>
@@ -116,17 +114,17 @@
       <h2>Layers</h2>
       <p>For cold rooms and late nights</p>
       <div class="products products-three">
-        <a class="product" href="product.html?item=denim-jacket">
+        <a class="product" href="denim-jacket.html">
           <img src="assest/denim-jacket.jpg" alt="Jacket" loading="lazy">
           <h3>Denim Jacket</h3>
           <p>$22.99</p>
         </a>
-        <a class="product" href="product.html?item=hoodie">
+        <a class="product" href="hoodie.html">
           <img src="assest/hoodie.jpg" alt="Hoodie" loading="lazy">
           <h3>Everyday Hoodie</h3>
           <p>$14.99</p>
         </a>
-        <a class="product" href="product.html?item=knit-cardigan">
+        <a class="product" href="knit-cardigan.html">
           <img src="assest/knit_cardigan.jpg" alt="Cardigan" loading="lazy">
           <h3>Knit Cardigan</h3>
           <p>$17.99</p>
@@ -164,6 +162,5 @@
     <p class="wrap copyright">&copy; 2026 StyleZone 247</p>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>

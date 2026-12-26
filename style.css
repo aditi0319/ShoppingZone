@@ -13,8 +13,8 @@
   color-scheme: light;
 }
 
-/* dark mode: --navy turns light here so buttons and borders stay visible */
-:root[data-theme="dark"] {
+/* dark mode */
+:root:has(#theme:checked) {
   --bg: #14161a;
   --soft: #1e2126;
   --text: #eceae8;
@@ -28,7 +28,6 @@
   color-scheme: dark;
 }
 
-/* lets the browser fade the colours when the theme changes */
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
 @property --soft { syntax: "<color>"; inherits: true; initial-value: #eceae8; }
 @property --text { syntax: "<color>"; inherits: true; initial-value: #17191c; }
@@ -95,12 +94,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav a { text-decoration: none; }
 .nav a:hover, .nav .active { text-decoration: underline; text-underline-offset: 6px; }
 .nav .nav-btn { padding: 8px 16px; border: 1px solid var(--navy); border-radius: 4px; }
+.check { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.check:focus-visible + label { outline: 3px solid #6f8fc4; outline-offset: 2px; }
 .theme-btn { position: relative; order: 1; flex: none; width: 44px; height: 44px; margin-left: 14px; padding: 0; border: 1px solid var(--navy); border-radius: 4px; background: none; color: var(--text); cursor: pointer; }
 .theme-btn:hover { background: var(--soft); }
 .theme-btn svg { position: absolute; inset: 0; width: 22px; height: 22px; margin: auto; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.4s ease, opacity 0.4s ease; }
-.icon-sun, [data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
-[data-theme="dark"] .icon-sun { opacity: 1; transform: none; }
-.menu-btn { display: none; padding: 9px 16px; border: 1px solid var(--navy); border-radius: 4px; background: none; color: var(--text); font: inherit; }
+.icon-sun, #theme:checked + .theme-btn .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+#theme:checked + .theme-btn .icon-sun { opacity: 1; transform: none; }
+.menu-check { display: none; }
+.menu-btn { display: none; cursor: pointer; padding: 9px 16px; border: 1px solid var(--navy); border-radius: 4px; background: none; color: var(--text); font: inherit; }
 
 /* home */
 .hero { background: var(--soft); }
@@ -189,7 +191,6 @@ th, td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left
   font: inherit;
 }
 .form textarea { resize: vertical; }
-.form-msg { min-height: 27px; margin-top: 14px; }
 
 /* footer */
 .footer { margin-top: 90px; padding: 52px 0 20px; background: var(--soft); }
@@ -249,18 +250,17 @@ th, td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left
   .story h2 { font-size: 30px; }
   .footer-row { grid-template-columns: 1fr 1fr; }
 
-  /* bigger links for fingers */
   .footer-row div > a:not(.logo) { padding: 8px 0; }
   .logo, .text-link, .title-row a { display: inline-block; padding: 9px 0; }
 }
 
-/* menu button for small tablets and phones */
+/* small tablet */
 @media (max-width: 820px) {
   .header-row { flex-wrap: wrap; min-height: 64px; }
   .theme-btn { order: 0; margin-left: auto; margin-right: 10px; }
-  .menu-btn { display: block; }
+  .menu-check, .menu-btn { display: block; }
   .nav { display: none; width: 100%; padding-bottom: 18px; }
-  .nav.open { display: block; }
+  .menu-check:checked ~ .nav { display: block; }
   .nav a { display: block; padding: 11px 0; }
   .nav .nav-btn { margin-top: 8px; padding: 11px; text-align: center; }
 }
@@ -291,8 +291,15 @@ th, td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left
   .footer-row div:first-child, .footer-row div:last-child { grid-column: 1 / -1; }
 }
 
-/* phone held sideways: let the header scroll away to save space */
+/* landscape phone */
 @media (max-height: 480px) {
   html { scroll-padding-top: 16px; }
   .header { position: static; }
+}
+
+/* very small phone */
+@media (max-width: 360px) {
+  .header .logo { font-size: 19px; }
+  .theme-btn { margin-right: 8px; }
+  .menu-btn { padding: 9px 12px; }
 }

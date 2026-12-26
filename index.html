@@ -8,10 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
-  <script>
-    // keep the chosen theme while this tab is open, every new visit starts light
-    try { if (sessionStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,11 +15,13 @@
   <header class="header">
     <div class="wrap header-row">
       <a class="logo" href="index.html">StyleZone 247</a>
-      <button class="theme-btn" type="button" aria-label="Switch to dark mode">
+      <input class="check" id="theme" type="checkbox" autocomplete="off" aria-label="Dark mode">
+      <label class="theme-btn" for="theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      </button>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      </label>
+      <input class="check menu-check" id="menu" type="checkbox" autocomplete="off" aria-label="Menu">
+      <label class="menu-btn" for="menu">Menu</label>
       <nav class="nav" id="nav">
         <a href="index.html" class="active">Home</a>
         <a href="shop.html">Shop</a>
@@ -82,32 +80,32 @@
           <a href="shop.html">View all</a>
         </div>
         <div class="products">
-        <a class="product" href="product.html?item=midi-dress">
+        <a class="product" href="midi-dress.html">
           <img src="assest/midi_dress.jpg" alt="Dress" loading="lazy">
           <h3>Black Midi Dress</h3>
           <p>$19.99</p>
         </a>
-        <a class="product" href="product.html?item=linen-shirt">
+        <a class="product" href="linen-shirt.html">
           <img src="assest/linen.jpg" alt="Shirt" loading="lazy">
           <h3>Linen Shirt</h3>
           <p>$13.99</p>
         </a>
-        <a class="product" href="product.html?item=wide-pants">
+        <a class="product" href="wide-pants.html">
           <img src="assest/wide_leg.jpg" alt="Pants" loading="lazy">
           <h3>Wide Leg Pants</h3>
           <p>$15.99</p>
         </a>
-        <a class="product" href="product.html?item=denim-jacket">
+        <a class="product" href="denim-jacket.html">
           <img src="assest/denim-jacket.jpg" alt="Jacket" loading="lazy">
           <h3>Denim Jacket</h3>
           <p>$22.99</p>
         </a>
-        <a class="product" href="product.html?item=sweatsuit">
+        <a class="product" href="sweatsuit.html">
           <img src="assest/sweatsuit.jpg" alt="Sweatsuit" loading="lazy">
           <h3>Sweatsuit Set</h3>
           <p>$20.99</p>
         </a>
-        <a class="product" href="product.html?item=oversized-tee">
+        <a class="product" href="oversized-tee.html">
           <img src="assest/oversized_tee.jpg" alt="Tee" loading="lazy">
           <h3>Oversized Tee</h3>
           <p>$7.99</p>
@@ -133,7 +131,7 @@
         <h2>How to order</h2>
         <ol class="steps">
           <li><h3>Pick your piece</h3><p>Open any product, check the size chart and choose your size.</p></li>
-          <li><h3>Send us a message</h3><p>The order button opens our contact form with the item already filled in.</p></li>
+          <li><h3>Send us an email</h3><p>The order button opens your email app with the item and size already filled in.</p></li>
           <li><h3>We confirm it</h3><p>We reply with stock, delivery cost and payment details before you pay anything.</p></li>
         </ol>
       </div>
@@ -179,6 +177,5 @@
     <p class="wrap copyright">&copy; 2026 StyleZone 247</p>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>

@@ -8,10 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
-  <script>
-    // keep the chosen theme while this tab is open, every new visit starts light
-    try { if (sessionStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,11 +15,13 @@
   <header class="header">
     <div class="wrap header-row">
       <a class="logo" href="index.html">StyleZone 247</a>
-      <button class="theme-btn" type="button" aria-label="Switch to dark mode">
+      <input class="check" id="theme" type="checkbox" autocomplete="off" aria-label="Dark mode">
+      <label class="theme-btn" for="theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      </button>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      </label>
+      <input class="check menu-check" id="menu" type="checkbox" autocomplete="off" aria-label="Menu">
+      <label class="menu-btn" for="menu">Menu</label>
       <nav class="nav" id="nav">
         <a href="index.html">Home</a>
         <a href="shop.html">Shop</a>
@@ -89,6 +87,5 @@
     <p class="wrap copyright">&copy; 2026 StyleZone 247</p>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>
