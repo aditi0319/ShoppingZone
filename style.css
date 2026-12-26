@@ -108,7 +108,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero h1 { font-size: 76px; letter-spacing: -2.5px; line-height: 1; margin-bottom: 22px; }
 .hero p { max-width: 390px; font-size: 19px; margin-bottom: 28px; }
 .hero .btn { margin: 0 8px 10px 0; }
-.hero-img { height: 610px; object-position: top; }
+.hero-img { height: 640px; object-position: bottom; }
 
 .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
 .category { text-decoration: none; }
@@ -204,6 +204,38 @@ th, td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left
   :root, .theme-btn svg { transition: none; }
 }
 
+/* large monitors */
+@media (min-width: 1600px) {
+  body { font-size: 19px; }
+  .wrap, .footer .copyright { max-width: 1520px; }
+  h1 { font-size: 58px; }
+  h2 { font-size: 36px; }
+  h3 { font-size: 19px; }
+  .hero h1 { font-size: 94px; }
+  .hero p { max-width: 460px; font-size: 22px; }
+  .hero-img { height: 800px; }
+  .story h2 { font-size: 46px; }
+}
+
+/* 2K and 4K monitors */
+@media (min-width: 2200px) {
+  body { font-size: 22px; }
+  .wrap, .footer .copyright { max-width: 2000px; }
+  h1 { font-size: 72px; }
+  h2 { font-size: 44px; }
+  h3, .category h3 { font-size: 23px; }
+  .category p, .note { font-size: 19px; }
+  .hero h1 { font-size: 122px; }
+  .hero p { max-width: 580px; font-size: 27px; }
+  .hero-img { height: 1060px; }
+  .story h2 { font-size: 58px; }
+}
+
+/* small laptop */
+@media (max-width: 1100px) {
+  .products { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* tablet */
 @media (max-width: 960px) {
   h1 { font-size: 40px; }
@@ -212,11 +244,25 @@ th, td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left
   .categories { grid-template-columns: repeat(2, 1fr); }
   .category img { aspect-ratio: 4 / 3; }
   .category img[src$="/women.jpg"] { object-position: center 35%; }
-  .products { grid-template-columns: repeat(3, 1fr); }
   .story-row, .product-page, .about-row, .contact-row { gap: 36px; }
   .story-row { grid-template-columns: 1fr 1fr; }
   .story h2 { font-size: 30px; }
   .footer-row { grid-template-columns: 1fr 1fr; }
+
+  /* bigger links for fingers */
+  .footer-row div > a:not(.logo) { padding: 8px 0; }
+  .logo, .text-link, .title-row a { display: inline-block; padding: 9px 0; }
+}
+
+/* menu button for small tablets and phones */
+@media (max-width: 820px) {
+  .header-row { flex-wrap: wrap; min-height: 64px; }
+  .theme-btn { order: 0; margin-left: auto; margin-right: 10px; }
+  .menu-btn { display: block; }
+  .nav { display: none; width: 100%; padding-bottom: 18px; }
+  .nav.open { display: block; }
+  .nav a { display: block; padding: 11px 0; }
+  .nav .nav-btn { margin-top: 8px; padding: 11px; text-align: center; }
 }
 
 /* mobile */
@@ -227,17 +273,9 @@ th, td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left
   .wrap { padding-left: 18px; padding-right: 18px; }
   .section { padding-top: 52px; }
 
-  .header-row { flex-wrap: wrap; min-height: 64px; }
-  .theme-btn { order: 0; margin-left: auto; margin-right: 10px; }
-  .menu-btn { display: block; }
-  .nav { display: none; width: 100%; padding-bottom: 18px; }
-  .nav.open { display: block; }
-  .nav a { display: block; padding: 11px 0; }
-  .nav .nav-btn { margin-top: 8px; padding: 11px; text-align: center; }
-
   .hero-row { grid-template-columns: 1fr; gap: 26px; padding-top: 40px; }
   .hero h1 { font-size: 50px; }
-  .hero-img { height: 400px; }
+  .hero-img { height: auto; aspect-ratio: 9 / 10; }
   .categories { gap: 22px 12px; }
   .category img { aspect-ratio: 1; }
   .category img[src$="/women.jpg"] { object-position: center 52%; }
@@ -251,4 +289,10 @@ th, td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left
   .small-page { padding-top: 48px; }
   .footer-row { gap: 28px 20px; }
   .footer-row div:first-child, .footer-row div:last-child { grid-column: 1 / -1; }
+}
+
+/* phone held sideways: let the header scroll away to save space */
+@media (max-height: 480px) {
+  html { scroll-padding-top: 16px; }
+  .header { position: static; }
 }
