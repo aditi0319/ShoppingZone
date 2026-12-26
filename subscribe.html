@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribe | StyleZone 247</title>
+  <meta name="description" content="We write when new clothes are added. That is all we use your email for.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+  <script>
+    // keep the chosen theme while this tab is open, every new visit starts light
+    try { if (sessionStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="index.html">StyleZone 247</a>
+      <button class="theme-btn" type="button" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-btn" href="subscribe.html">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap small-page">
+      <h1>Get the new arrivals email</h1>
+      <p>We write when new clothes are added. That is all we use your email for.</p>
+
+      <form class="form mail-form" data-subject="Subscribe me" action="mailto:hello@shoppingzone247online.org" method="post" enctype="text/plain">
+        <label for="email">Your email</label>
+        <input id="email" name="Email" type="email" autocomplete="email" required>
+
+        <button class="btn" type="submit">Subscribe</button>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+
+      <p class="note">Changed your mind? <a href="unsubscribe.html">Unsubscribe here</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div>
+        <a class="logo" href="index.html">StyleZone 247</a>
+        <p>Simple, stylish clothes for regular days and the few big ones.</p>
+      </div>
+      <div>
+        <h2>Shop</h2>
+        <a href="shop.html#men">Men</a>
+        <a href="shop.html#women">Women</a>
+        <a href="shop.html#activewear">Activewear</a>
+        <a href="shop.html#layers">Layers</a>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="subscribe.html">Subscribe</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
+      </div>
+      <div>
+        <h2>Reach us</h2>
+        <a href="mailto:hello@shoppingzone247online.org">hello@shoppingzone247online.org</a>
+        <a href="tel:+16145550142">(614) 555-0142</a>
+      </div>
+    </div>
+    <p class="wrap copyright">&copy; 2026 StyleZone 247</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
